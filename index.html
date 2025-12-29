@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>၂၀၂၆ စည်းကမ်း (Personal Photo Edition)</title>
+    <style>
+        :root { 
+            --bg: #000000; 
+            --card: rgba(0, 0, 0, 0.75); 
+            --text: #ffffff; 
+            --primary: #3b82f6; 
+            --warning: #ff4d4d; 
+            --accent: #ffd700; 
+        }
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--bg); 
+            /* သင်ပေးထားသော ပုံကို နောက်ခံတွင် ထည့်သွင်းထားပါသည် */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://i.pinimg.com/originals/f3/04/00/f304005b8719d453818e612f00a40f8b.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text); 
+            padding: 15px; 
+            margin: 0; 
+            min-height: 100vh;
+        }
+        .container { 
+            max-width: 450px; 
+            margin: auto; 
+            background: var(--card); 
+            padding: 20px; 
+            border-radius: 25px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        h2 { color: var(--primary); text-align: center; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .date-box { text-align: center; color: #ccc; margin-bottom: 20px; font-size: 0.9rem; }
+        
+        .workout-box { background: linear-gradient(145deg, rgba(30, 64, 175, 0.8), rgba(30, 58, 138, 0.8)); padding: 20px; border-radius: 18px; margin-bottom: 20px; text-align: center; border: 1px solid rgba(59, 130, 246, 0.5); }
+        .workout-title { font-size: 1.25rem; font-weight: bold; margin-bottom: 10px; color: var(--accent); }
+        .workout-rule { font-size: 0.85rem; color: #e2e8f0; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 10px; margin-top: 10px; }
+        
+        .section { background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 15px; margin-bottom: 15px; border-left: 5px solid var(--primary); }
+        .section-title { font-weight: bold; color: var(--primary); margin-bottom: 12px; display: block; font-size: 0.9rem; text-transform: uppercase; }
+        
+        .task-item { margin-bottom: 15px; }
+        .task-row { display: flex; align-items: center; }
+        input[type="checkbox"] { width: 22px; height: 22px; margin-right: 12px; cursor: pointer; accent-color: var(--primary); }
+        .time { font-size: 0.85rem; color: #bbb; min-width: 65px; font-weight: bold; }
+        .text { font-size: 1rem; font-weight: 500; }
+        
+        .consequence { font-size: 0.78rem; color: var(--warning); margin-left: 34px; margin-top: 6px; display: block; opacity: 0.9; font-style: italic; line-height: 1.4; }
+        .weight-alert { background: rgba(220, 38, 38, 0.2); color: #ff9999; padding: 12px; border-radius: 10px; font-size: 0.8rem; margin-top: 12px; border: 1px dashed #ff4d4d; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎯 ၂၀၂၆ စည်းကမ်း</h2>
+    <div id="dateDisplay" class="date-box"></div>
+
+    <div class="workout-box">
+        <div id="workoutToday" class="workout-title">တွက်ချက်နေသည်...</div>
+        <div class="workout-rule">
+            ⚠️ <b>စည်းကမ်း:</b> အရင်ဆုံး အကျောလျော့ရမည်။ <br>
+            🏋️ <b>နည်းစနစ်:</b> တစ်မျိုးလျှင် (၃) ကျော့စီ ကစားရမည်။
+        </div>
+        <div id="weightTip" class="weight-alert"></div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">🌅 MORNING (06:00 - 08:00)</span>
+        <div id="morningTasks"></div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">☀️ AFTERNOON (12:00 - 13:00)</span>
+        <div id="afternoonTasks"></div>
+    </div>
+
+    <div class="section">
+        <span class="section-title">🌙 EVENING (17:30 - 22:00)</span>
+        <div id="eveningTasks"></div>
+    </div>
+</div>
+
+<script>
+    const morningList = [
+        { t: "06:00", s: "အိပ်ရာထ + မျက်နှာသစ်", c: "အိပ်ပုပ်ကြီးရင် အောင်မြင်မှုနဲ့ ဝေးနေဦးမယ်။" },
+        { t: "07:00", s: "စာအုပ်ဖတ်ခြင်း", c: "စာမဖတ်ရင် မင်းတော်တဲ့လူ တစ်ယောက် ဖြစ်မလာဘူး။" },
+        { t: "07:30", s: "ချစ်သူနဲ့ဖုန်းပြော/လမ်းလျှောက်", c: "ကိုယ်လက်လှုပ်ရှားမှု မရှိရင် ကျန်းမာရေး ကျဆင်းမယ်။" }
+    ];
+    const afternoonList = [
+        { t: "12:00", s: "ထမင်းစားခြင်း", c: "အချိန်မှန်မစားရင် အစာအိမ်ဖြစ်မယ်။" },
+        { t: "12:30", s: "စာအုပ်ဖတ်ခြင်း", c: "ဗဟုသုတမရှာရင် လူရာမဝင်ဘူး။" }
+    ];
+    const eveningList = [
+        { t: "17:30", s: "ကောင်မလေးနဲ့ ဖုန်းပြောခြင်း", c: "ဆက်ဆံရေးကို အချိန်မပေးရင် အေးစက်သွားမယ်။" },
+        { t: "18:30", s: "စာဖတ်/အသစ်အဆန်းလေ့လာ", c: "မတိုးတက်ရင် ဆုတ်ယုတ်နေတာနဲ့ အတူတူပဲ။" },
+        { t: "20:00", s: "ကိုယ်လက်လှုပ်ရှားလေ့ကျင့်ခန်း", c: "ပျော့ညံ့တဲ့ ခန္ဓာကိုယ်နဲ့ ဘာမှလုပ်လို့မရဘူး။" }
+    ];
+
+    function init() {
+        const now = new Date();
+        document.getElementById('dateDisplay').innerText = now.toLocaleDateString('my-MM', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        const start = new Date('2026-01-01');
+        const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        const cycle = diff % 4;
+        let wText = "";
+        if (cycle === 0) wText = "💪 အပေါ်ပိုင်း (Upper Body)";
+        else if (cycle === 1) wText = "💪 အောက်ပိုင်း (Lower Body)";
+        else if (cycle === 2) wText = "💪 လက်မောင်း (Arms)";
+        else wText = "😴 အနားယူရမည့်နေ့ (Rest Day)";
+        document.getElementById('workoutToday').innerText = wText;
+
+        const nextIncrease = 14 - (diff % 14);
+        document.getElementById('weightTip').innerHTML = `⚙️ <b>အလေးတိုးရန်:</b> ၂ ပတ်ပြည့်ဖို့ <b>${nextIncrease}</b> ရက် လိုသေးသည်။ <br> (လက်ရှိ: 5kg - နောက်ထပ် အလေးတိုးရန် ပြင်ဆင်ထားပါ)`;
+
+        renderTasks('morningTasks', morningList);
+        renderTasks('afternoonTasks', afternoonList);
+        renderTasks('eveningTasks', eveningList);
+    }
+
+    function renderTasks(id, list) {
+        const el = document.getElementById(id);
+        const dayKey = new Date().toDateString();
+        list.forEach((item, i) => {
+            const taskId = `${id}-${i}-${dayKey}`;
+            const done = localStorage.getItem(taskId) === 'true';
+            el.innerHTML += `
+                <div class="task-item">
+                    <div class="task-row">
+                        <input type="checkbox" ${done ? 'checked' : ''} onchange="localStorage.setItem('${taskId}', this.checked)">
+                        <span class="time">${item.t}</span>
+                        <span class="text">${item.s}</span>
+                    </div>
+                    <span class="consequence">⚠️ ${item.c}</span>
+                </div>
+            `;
+        });
+    }
+    init();
+</script>
+</body>
+</html>
